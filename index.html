@@ -4,10 +4,31 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A parody paywall that gets desperate as you close it." />
     <title>clingy</title>
   </head>
-  <body>
-    <div id="app"></div>
+  <body data-mood="calm">
+    <main>
+      <div class="lid" id="lid">
+        <div class="eyes" aria-hidden="true">
+          <div class="eye"><div class="pupil"></div></div>
+          <div class="eye"><div class="pupil"></div></div>
+        </div>
+        <h1 id="headline" aria-live="polite">Clingy Pro</h1>
+        <p class="price">
+          <span class="visually-hidden" id="price-text">$99.99</span>
+          <span class="reels" id="reels" aria-hidden="true"></span>
+          <span class="per">/year</span>
+        </p>
+        <button type="button" id="offer">Continue</button>
+        <p class="reply" id="reply" role="status"></p>
+      </div>
+      <div class="control">
+        <label for="closing">Close the lid</label>
+        <input type="range" id="closing" min="0" max="100" value="0" autocomplete="off" />
+      </div>
+    </main>
+    <footer>A parody. Nothing is for sale and no payment is taken.</footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
