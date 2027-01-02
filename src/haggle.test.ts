@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatPrice, haggle, priceFor, tiltToOpenness } from './haggle'
+import { formatPrice, haggle, priceFor, sliderToOpenness, tiltToOpenness } from './haggle'
 
 describe('tiltToOpenness', () => {
   it.each([
@@ -17,6 +17,31 @@ describe('tiltToOpenness', () => {
 
   it('treats a broken reading as open', () => {
     expect(tiltToOpenness(NaN)).toBe(1)
+  })
+})
+
+describe('sliderToOpenness', () => {
+  it.each([
+    [0, 1],
+    [50, 0.5],
+    [100, 0],
+  ])('maps slider %d to %d', (percentClosed, expected) => {
+    expect(sliderToOpenness(percentClosed)).toBe(expected)
+  })
+
+  it.each([
+    [10, 'calm'],
+    [11, 'suspicious'],
+    [30, 'suspicious'],
+    [31, 'bargaining'],
+    [50, 'bargaining'],
+    [51, 'guilt'],
+    [70, 'guilt'],
+    [71, 'panic'],
+    [90, 'panic'],
+    [91, 'broke'],
+  ])('at slider %d the mood is %s', (percentClosed, mood) => {
+    expect(haggle(sliderToOpenness(percentClosed)).offer.mood).toBe(mood)
   })
 })
 

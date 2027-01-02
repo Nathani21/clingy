@@ -30,6 +30,8 @@ export interface Offer {
   readonly priceCents: number
   readonly headline: string
   readonly button: string
+  /** What it says when the button is pressed. Nothing is ever sold. */
+  readonly reply: string
 }
 
 export interface Haggle {
@@ -38,14 +40,42 @@ export interface Haggle {
   readonly wasScared: boolean
 }
 
-const COPY: Record<Mood, { headline: string; button: string }> = {
-  calm: { headline: 'Clingy Pro', button: 'Continue' },
-  suspicious: { headline: 'why are we tilting?', button: 'Sit back up' },
-  bargaining: { headline: 'ok, we can talk about this.', button: "Let's talk" },
-  guilt: { headline: 'i told my mum about you.', button: 'Meet my mum' },
-  panic: { headline: 'PUT ME BACK UP', button: 'I WILL CHANGE' },
-  broke: { headline: 'fine. this is my lunch money.', button: 'Take it' },
-  smug: { headline: 'knew it.', button: 'Continue' },
+const COPY: Record<Mood, Pick<Offer, 'headline' | 'button' | 'reply'>> = {
+  calm: {
+    headline: 'Clingy Pro',
+    button: 'Continue',
+    reply: 'there is no Pro. i just like the company.',
+  },
+  suspicious: {
+    headline: 'why are we tilting?',
+    button: 'Sit back up',
+    reply: 'you pressed it, but you are still tilting.',
+  },
+  bargaining: {
+    headline: 'ok, we can talk about this.',
+    button: "Let's talk",
+    reply: 'great. i have prepared 40 slides.',
+  },
+  guilt: {
+    headline: 'i told my mum about you.',
+    button: 'Meet my mum',
+    reply: 'she is making rice. do not be late.',
+  },
+  panic: {
+    headline: 'PUT ME BACK UP',
+    button: 'I WILL CHANGE',
+    reply: 'I HAVE ALREADY CHANGED. LOOK AT ME.',
+  },
+  broke: {
+    headline: 'fine. this is my lunch money.',
+    button: 'Take it',
+    reply: 'keep it. i was not hungry anyway.',
+  },
+  smug: {
+    headline: 'knew it.',
+    button: 'Continue',
+    reply: 'the discount? what discount?',
+  },
 }
 
 /** Limits a value to 0..1. Anything that isn't a number counts as open. */
@@ -57,6 +87,12 @@ function clampOpenness(value: number): number {
 /** Turns a phone tilt in degrees (0 flat, 90 upright) into openness, 0..1. */
 export function tiltToOpenness(degrees: number): number {
   return clampOpenness((degrees - CLOSED_TILT) / (OPEN_TILT - CLOSED_TILT))
+}
+
+/** Turns the slider (0 open, 100 closed) into openness, 0..1. */
+export function sliderToOpenness(percentClosed: number): number {
+  // Subtract first: 1 - 90 / 100 is 0.09999999999999998, just under the panic limit.
+  return clampOpenness((100 - percentClosed) / 100)
 }
 
 /** Price in whole cents for an openness of 0 (closed) to 1 (open). */
