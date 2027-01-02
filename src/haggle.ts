@@ -89,6 +89,12 @@ export function tiltToOpenness(degrees: number): number {
   return clampOpenness((degrees - CLOSED_TILT) / (OPEN_TILT - CLOSED_TILT))
 }
 
+/** Turns the slider (0 open, 100 closed) into openness, 0..1. */
+export function sliderToOpenness(percentClosed: number): number {
+  // Subtract first: 1 - 90 / 100 is 0.09999999999999998, just under the panic limit.
+  return clampOpenness((100 - percentClosed) / 100)
+}
+
 /** Price in whole cents for an openness of 0 (closed) to 1 (open). */
 export function priceFor(openness: number): number {
   const range = FULL_PRICE_CENTS - LOWEST_PRICE_CENTS

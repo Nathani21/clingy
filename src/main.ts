@@ -1,6 +1,6 @@
 import '@fontsource-variable/bricolage-grotesque/wght.css'
 import './style.css'
-import { formatPrice, haggle } from './haggle'
+import { formatPrice, haggle, sliderToOpenness } from './haggle'
 import { createReels } from './reels'
 
 function find<T extends HTMLElement>(id: string, type: new () => T): T {
@@ -43,9 +43,14 @@ function setOpenness(openness: number): void {
   render(openness)
 }
 
-slider.addEventListener('input', () => setOpenness(1 - slider.valueAsNumber / 100))
+function readSlider(): void {
+  setOpenness(sliderToOpenness(slider.valueAsNumber))
+}
+
+slider.addEventListener('input', readSlider)
 button.addEventListener('click', () => {
   reply.textContent = state.offer.reply
 })
 
-render(1)
+// The slider may have been moved while this script was loading.
+readSlider()
